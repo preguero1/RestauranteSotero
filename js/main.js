@@ -1,0 +1,121 @@
+{
+const D = window.SOTERO, C = D.contacto;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur = n => (Number.isInteger(n) ? n : n.toFixed(2).replace('.', ',')) + ' €';
+const digits = s => s.replace(/\D/g, '');
+const TBC = '<span class="tbc">Por confirmar</span>';
+const waLink = msg => 'https://wa.me/34' + digits(C.whatsapp) + (msg ? '?text=' + encodeURIComponent(msg) : '');
+
+// Fotos: prueba img/<local>, luego la web actual; si nada carga, deja un fondo con el nombre.
+const photoSrcs = spec => { const [local, remote] = spec.split('|'); return ['img/' + local, remote ? 'https://restaurantesotero.com/wp-content/uploads/' + remote : null].filter(Boolean); };
+function loadPhoto(img, srcs, label) {
+  const box = img.parentElement; box.dataset.label = label || img.alt || '';
+  let i = 0;
+  const next = () => { if (i < srcs.length) img.src = srcs[i++]; else box.classList.add('noimg'); };
+  img.addEventListener('error', next); next();
+}
+
+// Datos de contacto en toda la página
+$$('[data-t]').forEach(e => e.textContent = C[e.dataset.t] || '');
+$$('[data-tel]').forEach(a => a.href = 'tel:+34' + digits(C.telefono));
+$$('[data-wa]').forEach(a => { a.href = waLink(); a.target = '_blank'; a.rel = 'noopener'; });
+$$('[data-wa-msg]').forEach(a => { a.href = waLink(a.dataset.waMsg); a.target = '_blank'; a.rel = 'noopener'; });
+$$('[data-map]').forEach(a => { a.href = C.mapa; a.target = '_blank'; a.rel = 'noopener'; });
+$$('[data-mail]').forEach(a => a.href = 'mailto:' + C.email);
+$$('[data-fb]').forEach(a => a.href = C.facebook);
+$('#year').textContent = new Date().getFullYear();
+
+// Horario
+$('#hours').innerHTML = C.horario.map(([d, h]) => `<tr><td>${esc(d)}</td><td>${esc(h)}</td></tr>`).join('')
+  + (C.horarioTbc ? `<caption style="caption-side:bottom;text-align:left;padding-top:6px">${TBC}</caption>` : '');
+
+// Menú del día
+const M = D.menuDia;
+$('#md-semana').textContent = M.semana;
+$('#md-precio').innerHTML = esc(M.precio) + (M.precioTbc ? TBC : '');
+$('#md-link').href = M.imagen;
+loadPhoto($('#md-img'), [M.imagen], M.semana);
+
+// Carta con pestañas
+const tabs = $('#carta-tabs'), panel = $('#carta-panel');
+tabs.innerHTML = D.carta.map((c, i) => `<button role="tab" id="tab-${i}" aria-selected="${i === 0}">${esc(c.cat)}</button>`).join('');
+function showCat(i) {
+  const c = D.carta[i];
+  $$('button', tabs).forEach((b, j) => b.setAttribute('aria-selected', j === i));
+  panel.innerHTML = (c.nota ? `<p class="nota">${esc(c.nota)}</p>` : '') +
+    c.items.map(([n, p]) => `<div class="dish"><span>${esc(n)}</span><b class="price">${eur(p)}</b></div>`).join('');
+  try { localStorage.setItem('sotero-cat', i); } catch (e) {}
+}
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showCat($$('button', tabs).indexOf(b)); });
+tabs.addEventListener('keydown', e => {
+  const cur = $$('button', tabs).findIndex(b => b.getAttribute('aria-selected') === 'true');
+  const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+  if (d) { const n = (cur + d + D.carta.length) % D.carta.length; showCat(n); $$('button', tabs)[n].focus(); }
+});
+let saved = 0; try { saved = +localStorage.getItem('sotero-cat') || 0; } catch (e) {}
+showCat(saved < D.carta.length ? saved : 0);
+
+// Asados para recoger
+$('#asados-list').innerHTML = D.asados.map(([n, d, p]) =>
+  `<div class="roast"><h3>${esc(n)}</h3><p>${esc(d)}</p><span class="price">${eur(p)}</span></div>`).join('');
+
+// Menús especiales
+$('#menus-list').innerHTML = D.menus.map(m => `
+  <article class="menu" id="menu-${esc(m.id)}">
+    <div class="photo"><img data-photo="menu-${esc(m.id)}.jpg|${esc(m.foto)}" alt="${esc(m.nombre)}" loading="lazy"></div>
+    <div class="body">
+      <h3>${esc(m.nombre)}</h3>
+      <p class="pp"><b>${eur(m.precio)}</b> por persona, IVA incluido</p>
+      <p class="k">Entrantes para compartir</p><ul>${m.entrantes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <p class="k">Segundo a elegir</p><ul><li>Carnes del horno de leña y la brasa, o pescado</li></ul>
+      <p class="k">Postre y bebidas</p><ul><li>${esc(m.postre)}</li><li>${esc(m.bebidas)}</li></ul>
+      <div class="foot2"><a href="${esc(m.pdf)}" target="_blank" rel="noopener">Menú en PDF</a><a href="#reservar" data-tipo="Grupo / empresa" data-menu="${esc(m.nombre)}">Lo quiero</a></div>
+    </div>
+  </article>`).join('');
+$('#segundos').innerHTML = D.segundos.map(s => `<li>${esc(s)}</li>`).join('');
+$('#chips-com').innerHTML = D.menus.filter(m => m.comunion).map(m => `<a href="#menu-${esc(m.id)}">${esc(m.nombre)} · ${eur(m.precio)}</a>`).join('');
+
+// Salones
+$('#salones-list').innerHTML = D.salones.map((s, i) => `
+  <figure class="salon"><div class="photo"><img data-photo="${esc(s.fotos[0])}|${esc(s.fotos[1])}" alt="${esc(s.nombre)}" loading="lazy"></div>
+  <h3>${esc(s.nombre)}</h3><p>${esc(s.texto)}${s.pax ? ' · ' + esc(s.pax) : ''}${D.salonesTbc ? TBC : ''}</p></figure>`).join('');
+const gal = $('#salones-list');
+const slide = d => gal.scrollBy({ left: d * (gal.querySelector('.salon').offsetWidth + 18), behavior: 'smooth' });
+$$('.arrow').forEach(b => b.addEventListener('click', () => slide(+b.dataset.dir)));
+gal.tabIndex = 0;
+gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') slide(1); if (e.key === 'ArrowLeft') slide(-1); });
+
+$$('img[data-photo]').forEach(img => loadPhoto(img, photoSrcs(img.dataset.photo)));
+
+// Botones que rellenan el formulario
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-tipo]'); if (!a) return;
+  $('#f-tipo').value = a.dataset.tipo;
+  if (a.dataset.menu) $('#f-msg').value = 'Me interesa el ' + a.dataset.menu + '.';
+});
+
+// Formulario: prepara WhatsApp o correo
+let via = 'wa';
+$$('#form [data-via]').forEach(b => b.addEventListener('click', () => via = b.dataset.via));
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const nombre = $('#f-nombre').value.trim();
+  if (!nombre) { $('#f-err').textContent = 'Escribe tu nombre para poder responderte.'; $('#f-nombre').focus(); return; }
+  $('#f-err').textContent = '';
+  const fecha = $('#f-fecha').value ? new Date($('#f-fecha').value + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }) : 'sin fecha';
+  const txt = `Hola, soy ${nombre}. ${$('#f-tipo').value} para ${$('#f-pax').value} personas, ${fecha}.\n${$('#f-msg').value.trim()}`;
+  const url = via === 'wa' ? waLink(txt) : 'mailto:' + C.email + '?subject=' + encodeURIComponent($('#f-tipo').value + ' - ' + nombre) + '&body=' + encodeURIComponent(txt);
+  const w = window.open(url, '_blank'); if (!w) location.href = url;
+});
+
+// Menú móvil y sección activa
+const burger = $('.burger'), nav = $('#nav');
+burger.addEventListener('click', () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); } });
+const links = $$('nav a[href^="#"]:not(.btn)');
+const spy = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + en.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+links.forEach(l => { const s = $(l.getAttribute('href')); if (s) spy.observe(s); });
+}
