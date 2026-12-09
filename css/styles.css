@@ -198,3 +198,12 @@ textarea{resize:vertical}
 /* fondo de portada: el fuego del horno de leña */
 .hero{background:linear-gradient(90deg,#3b0f12 0%,#3b0f12f0 35%,#4a131666 62%,#2a0a0b33 100%),url(../img/horno-lena.jpg) right center/auto 100% no-repeat,var(--wine)}
 @media (max-width:980px){.hero{background:linear-gradient(180deg,#3b0f12f2 0%,#4a1316d9 55%,#2a0a0b99 100%),url(../img/horno-lena.jpg) 70% 100%/cover no-repeat,var(--wine)}}
+/* cabecera con el logo */
+.top{background:#5b1a1e;border-bottom-color:#ffffff1f;color:#fff}
+.brand img{height:52px;width:auto}
+.top nav a:not(.btn){color:#fbefe9}
+.top nav a:not(.btn):hover,.top nav a.on{background:#ffffff1a;color:#fff}
+:root[data-theme=dark] .top nav a.on{color:#fff}
+.top .btn.small{background:var(--ember);border-color:var(--ember);color:#2a0b08}
+.burger{color:#fff}
+@media (max-width:980px){.top nav{background:#5b1a1e}.brand img{height:44px}}
