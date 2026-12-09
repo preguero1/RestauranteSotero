@@ -26,11 +26,25 @@ window.SOTERO = {
     horarioTbc: true,
   },
 
-  // Menú del día: cada semana cambia "imagen" (puedes subir la foto a img/ y poner 'img/menu-semana.png')
+  // Menú del día: cada semana cambia "semana", "dias" (fecha AAAA-MM-DD) y los platos.
+  // Para un día sin menú, pon  cerrado: 'Festivo'
   menuDia: {
-    semana: 'Semana del 7 al 11 de diciembre',
-    imagen: ORIGEN + '2026/12/MENU-SEMANA-_7_11_DICIEMBRE-scaled.png',
-    precio: '—', precioTbc: true,
+    semana: 'del 7 al 11 de diciembre',
+    precio: 16,
+    incluye: 'Con chupito de sorbete al cava, postre y café',
+    dias: [
+      { fecha: '2026-12-07', cerrado: 'Festivo' },
+      { fecha: '2026-12-08', cerrado: 'Festivo' },
+      { fecha: '2026-12-09',
+        primeros: ['Ensalada tropical con salsa rosa', 'Pochas a la vinagreta con bonito', 'Salmón ahumado con salsa tártara', 'Sopa de cocido', 'Judías verdes salteadas con ajo y jamón', 'Crema de calabacín con picatostes'],
+        segundos: ['Cocido madrileño completo', 'Pluma ibérica a la parrilla con fritada de ajos y patatas fritas', 'Emperador a la plancha con ajo, aceite y rodaja de tomate', 'Chipirones guisados con verduras y patatas paja'] },
+      { fecha: '2026-12-10',
+        primeros: ['Ensalada de pasta con bonito, tomate, cebolla y maíz', 'Ensalada campera', 'Ensaladilla rusa', 'Paella mixta de pollo y marisco', 'Menestra de verduras salteadas con ajo y jamón', 'Lentejas guisadas con chorizo y tocino'],
+        segundos: ['Secreto ibérico a la parrilla con salsa de boletus y patatas paja', 'Pollo al ajillo con patatas fritas', 'Gallo a la andaluza con ensalada', 'Revuelto de setas con patatas paja'] },
+      { fecha: '2026-12-11',
+        primeros: ['Ensalada mediterránea', 'Langostinos cocidos con mahonesa', 'Tomate en rodajas con bonito, cebolla y aliño casero', 'Judías pintas con chorizo y tocino', 'Guisantes salteados con ajo y jamón', 'Rollitos de primavera con salsa agridulce'],
+        segundos: ['Bistec de ternera a la plancha con patatas fritas', 'Cinta de lomo a la plancha con puré de patata', 'Calamares a la andaluza con rodaja de tomate', 'Dorada a la bilbaína con cachelos'] },
+    ],
   },
 
   carta: [

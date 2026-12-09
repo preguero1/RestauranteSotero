@@ -32,10 +32,36 @@ $('#hours').innerHTML = C.horario.map(([d, h]) => `<tr><td>${esc(d)}</td><td>${e
 
 // Menú del día
 const M = D.menuDia;
-$('#md-semana').textContent = M.semana;
-$('#md-precio').innerHTML = esc(M.precio) + (M.precioTbc ? TBC : '');
-$('#md-link').href = M.imagen;
-loadPhoto($('#md-img'), [M.imagen], M.semana);
+$('#md-semana').textContent = 'Semana ' + M.semana;
+$('#md-precio').textContent = eur(M.precio);
+$('#md-incluye').textContent = M.incluye;
+const pad = n => String(n).padStart(2, '0');
+const fdate = f => new Date(f + 'T12:00');
+const hoy = (d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()))(new Date());
+const daysEl = $('#md-days'), mdPanel = $('#md-panel');
+daysEl.innerHTML = M.dias.map((d, i) => {
+  const name = fdate(d.fecha).toLocaleDateString('es-ES', { weekday: 'long' }) + (d.fecha === hoy ? ' · hoy' : '');
+  return '<button role="tab" data-i="' + i + '"' + (d.cerrado ? ' class="off"' : '') + '><span>' + esc(name) + '</span><b>' +
+    fdate(d.fecha).getDate() + '</b>' + (d.cerrado ? '<small>' + esc(d.cerrado) + '</small>' : '') + '</button>';
+}).join('');
+const mdList = (t, xs) => '<div class="md-col"><h3>' + t + '</h3><ol>' + xs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol></div>';
+function showDay(i) {
+  const d = M.dias[i];
+  $$('button', daysEl).forEach((b, j) => b.setAttribute('aria-selected', j === i));
+  mdPanel.innerHTML = d.cerrado
+    ? '<div class="md-closed"><h3>' + esc(d.cerrado) + '</h3><p>Este día no hay menú del día. Consulta nuestra <a href="#carta">carta</a> o llámanos.</p></div>'
+    : mdList('Primeros', d.primeros) + mdList('Segundos', d.segundos) + '<div class="md-foot">' + esc(M.incluye) + '</div>';
+}
+daysEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showDay(+b.dataset.i); });
+daysEl.addEventListener('keydown', e => {
+  const cur = $$('button', daysEl).findIndex(b => b.getAttribute('aria-selected') === 'true');
+  const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+  if (step) { const n = (cur + step + M.dias.length) % M.dias.length; showDay(n); $$('button', daysEl)[n].focus(); }
+});
+let first = M.dias.findIndex(d => d.fecha === hoy && !d.cerrado);
+if (first < 0) first = M.dias.findIndex(d => d.fecha >= hoy && !d.cerrado);
+if (first < 0) first = M.dias.findIndex(d => !d.cerrado);
+showDay(Math.max(first, 0));
 
 // Carta con pestañas
 const tabs = $('#carta-tabs'), panel = $('#carta-panel');

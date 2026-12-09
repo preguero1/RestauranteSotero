@@ -17,7 +17,7 @@ Web estática (HTML, CSS y JavaScript) lista para publicarse gratis con **GitHub
 5. Dominio propio (restaurantesotero.com): en la misma pantalla, *Custom domain*, y en tu proveedor de dominio apunta los registros DNS a GitHub Pages.
 
 ## Tareas habituales
-- **Menú del día semanal:** sube la imagen a `img/menu-semana.png` (reemplazando la anterior) y en `js/data.js` pon `imagen: 'img/menu-semana.png'` y cambia `semana`.
+- **Menú del día semanal:** en `js/data.js`, apartado `menuDia`, cambia `semana` y, para cada día, la `fecha` y los `primeros` y `segundos`. Un día sin menú se marca con `cerrado: 'Festivo'`. La web marca sola el día de hoy.
 - **Precios y platos:** edita `js/data.js`.
 - **Fotos:** la web busca primero en `img/` y, si no encuentra la foto, usa la de la web actual. Para que cargue rápido, sube versiones reducidas (unos 1600 px de ancho, menos de 300 KB) con estos nombres:
   `salon-meson.jpg`, `salon-cocina.jpg`, `salon-titanic.jpg`, `salon-imperial.jpg`, `salon-carta.jpg`, `salon-5-estrellas.jpg`, `grupos.jpg`, `celebraciones.jpg`, `menu-asador.jpg`, `menu-mariscada.jpg`, `menu-sotero.jpg`, `menu-huelva.jpg`, `menu-jamon.jpg`.

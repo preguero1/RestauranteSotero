@@ -62,16 +62,17 @@
 </section>
 
 <section class="band light" id="menu-dia">
-  <div class="split">
+  <div class="md-head">
     <div>
       <h2>Menú del día</h2>
-      <p>De lunes a viernes publicamos cada semana un menú con hasta 15 platos a elegir entre fríos, calientes y segundos, con comida casera de calidad y postres caseros y de temporada.</p>
-      <p>Un sitio perfecto para comer con amigos, familia o compañeros de trabajo.</p>
-      <p class="muted"><span id="md-semana"></span> · Precio <span id="md-precio"></span></p>
-      <a class="btn" id="md-link" target="_blank" rel="noopener">Ver el menú de esta semana</a>
+      <p>De lunes a viernes, cocina casera de mercado. Elige un primero y un segundo, y termina con postre casero y café.</p>
     </div>
-    <figure class="md-card"><img id="md-img" alt="Menú del día de esta semana" loading="lazy"><figcaption>Menú de la semana</figcaption></figure>
+    <div class="md-price"><b id="md-precio"></b><span>por persona, IVA incluido</span><small id="md-incluye"></small></div>
   </div>
+  <p class="md-week" id="md-semana"></p>
+  <div class="md-days scroll" role="tablist" id="md-days"></div>
+  <div class="md-panel" id="md-panel" role="tabpanel"></div>
+  <p class="cta"><a class="btn" href="#reservar">Reservar mesa</a><a class="btn ghost" data-tel>Llamar</a></p>
 </section>
 
 <section class="band" id="carta">
@@ -105,13 +106,13 @@
       </ul>
       <a class="btn" href="#reservar" data-tipo="Grupo / empresa">Pedir presupuesto</a>
     </div>
-    <div class="photo tall"><img data-photo="grupos.jpg|2018/01/DSC1098_2-1.jpg" alt="Mesa preparada para un grupo en el Asador Sotero" loading="lazy"></div>
+    <div class="photo"><img data-photo="grupos.jpg|2018/01/DSC1050.jpg" alt="Salón Imperial montado para un grupo" loading="lazy"></div>
   </div>
 </section>
 
 <section class="band wine" id="celebraciones">
   <div class="split rev">
-    <div class="photo tall"><img data-photo="celebraciones.jpg|2018/01/Salon_5estrellas.jpg" alt="Salón 5 Estrellas preparado para una celebración" loading="lazy"></div>
+    <div class="photo"><img data-photo="celebraciones.jpg|2018/01/Salon_5estrellas.jpg" alt="Salón 5 Estrellas preparado para una celebración" loading="lazy"></div>
     <div>
       <h2>Comuniones, bodas y bautizos</h2>
       <p>Celebra tu día en nuestros salones privados con un menú de cocina tradicional. Te asesoramos sin compromiso y cuidamos cada detalle para un día tan especial.</p>

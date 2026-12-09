@@ -207,3 +207,30 @@ textarea{resize:vertical}
 .top .btn.small{background:var(--ember);border-color:var(--ember);color:#2a0b08}
 .burger{color:#fff}
 @media (max-width:980px){.top nav{background:#5b1a1e}.brand img{height:44px}}
+/* menú del día */
+.md-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:8px}
+.md-price{background:var(--wine);color:#fff;border-radius:20px;padding:18px 24px;display:grid;gap:2px;max-width:340px}
+.md-price b{font:52px/1 var(--serif);font-weight:400;color:var(--ember)}
+.md-price span{font-size:14px;opacity:.85}
+.md-price small{font-size:14px;margin-top:6px}
+.md-week{color:var(--muted);margin:16px 0 12px}
+.md-days{display:flex;gap:10px;padding-bottom:6px;margin-bottom:18px}
+.md-days button{flex:1 0 110px;min-height:84px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;align-content:center;gap:2px;font:500 14px var(--sans);padding:10px}
+.md-days button span{text-transform:capitalize}
+.md-days button b{font:34px/1 var(--serif);font-weight:400}
+.md-days button small{font-size:12px;color:var(--muted)}
+.md-days button.off{opacity:.55}
+.md-days button[aria-selected=true]{background:var(--wine);border-color:var(--wine);color:#fff;opacity:1}
+.md-days button[aria-selected=true] small{color:#fff}
+.md-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:20px}
+.md-col{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 26px}
+.md-col h3{color:var(--wine);margin-bottom:10px}
+:root[data-theme=dark] .md-col h3{color:var(--ember)}
+.md-col ol{margin:0;padding:0;list-style:none;counter-reset:p}
+.md-col li{counter-increment:p;padding:10px 0 10px 38px;position:relative;border-bottom:1px dashed var(--line)}
+.md-col li:last-child{border:0}
+.md-col li::before{content:counter(p);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--wine)}
+.md-foot{grid-column:1/-1;text-align:center;background:var(--ember);color:#2a0b08;border-radius:14px;padding:12px;font-weight:600}
+.md-closed{grid-column:1/-1;text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:20px;padding:40px 20px}
+.md-closed p{margin-inline:auto}
+@media (max-width:700px){.md-panel{grid-template-columns:minmax(0,1fr)}.md-days button{flex-basis:84px;min-height:74px}}
