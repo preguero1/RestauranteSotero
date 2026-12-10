@@ -16,6 +16,9 @@ function loadPhoto(img, srcs, label) {
   img.addEventListener('error', next); next();
 }
 
+// Banner de Noche de Reyes: se oculta solo al pasar la fecha de data.js
+if (D.avisoReyes && new Date() > new Date(D.avisoReyes.hasta + 'T23:59')) { const r = $('#reyes'); if (r) r.remove(); }
+
 // Datos de contacto en toda la página
 $$('[data-t]').forEach(e => e.textContent = C[e.dataset.t] || '');
 $$('[data-tel]').forEach(a => a.href = 'tel:+34' + digits(C.telefono));

@@ -34,6 +34,66 @@
 </header>
 
 <main>
+<aside class="reyes" id="reyes" aria-label="Noche de Reyes">
+  <div class="reyes-in">
+    <svg class="reyes-pic" viewBox="25 0 265 150" role="img" aria-label="Los tres Reyes Magos siguiendo la estrella">
+      <defs>
+        <radialGradient id="rg-star" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6cf"/><stop offset=".4" stop-color="#ffd659" stop-opacity=".9"/><stop offset="1" stop-color="#ffd659" stop-opacity="0"/></radialGradient>
+        <linearGradient id="rg-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe38a"/><stop offset="1" stop-color="#d99a1e"/></linearGradient>
+        <linearGradient id="rg-r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0413a"/><stop offset="1" stop-color="#8f1a1d"/></linearGradient>
+        <linearGradient id="rg-r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fa266"/><stop offset="1" stop-color="#1c5a36"/></linearGradient>
+        <linearGradient id="rg-r3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5ad6"/><stop offset="1" stop-color="#462680"/></linearGradient>
+      </defs>
+      <circle cx="248" cy="30" r="30" fill="url(#rg-star)"/>
+      <path class="rg-twinkle" d="M248 12l4 13 13 5-13 5-4 13-4-13-13-5 13-5z" fill="#fff3b8"/>
+      <path d="M232 40 L120 120" stroke="#ffd659" stroke-opacity=".25" stroke-width="10" stroke-linecap="round"/>
+      <g fill="#ffe9a8"><circle cx="30" cy="20" r="1.6"/><circle cx="80" cy="12" r="1.2"/><circle cx="150" cy="24" r="1.5"/><circle cx="196" cy="10" r="1.2"/><circle cx="286" cy="76" r="1.4"/><circle cx="12" cy="64" r="1.2"/></g>
+      <ellipse cx="135" cy="146" rx="135" ry="8" fill="#000" opacity=".25"/>
+      <!-- rey 1: Melchor -->
+      <g>
+        <path d="M38 146c2-40 8-62 24-62s22 22 24 62z" fill="url(#rg-r1)"/>
+        <path d="M62 84c-8 0-14 6-15 14 9 4 21 4 30 0-1-8-7-14-15-14z" fill="#f2c9a3"/>
+        <circle cx="62" cy="74" r="12" fill="#f2c9a3"/>
+        <path d="M50 76c0 14 6 22 12 22s12-8 12-22c-4 6-20 6-24 0z" fill="#f5f2ea"/>
+        <path d="M49 64l3-14 6 8 4-11 4 11 6-8 3 14z" fill="url(#rg-gold)"/>
+        <rect x="47" y="104" width="30" height="5" rx="2" fill="url(#rg-gold)"/>
+        <rect x="70" y="112" width="18" height="14" rx="3" fill="url(#rg-gold)" stroke="#a66d0c" stroke-width="1.5"/>
+      </g>
+      <!-- rey 2: Gaspar -->
+      <g>
+        <path d="M100 146c2-44 8-68 26-68s24 24 26 68z" fill="url(#rg-r2)"/>
+        <circle cx="126" cy="66" r="12.5" fill="#e8b98e"/>
+        <path d="M114 70c2 10 6 14 12 14s10-4 12-14c-4 4-20 4-24 0z" fill="#b5651d"/>
+        <path d="M112 56l2-16 7 8 5-12 5 12 7-8 2 16z" fill="url(#rg-gold)"/>
+        <circle cx="126" cy="46" r="2.4" fill="#e0413a"/>
+        <rect x="111" y="98" width="30" height="5" rx="2" fill="url(#rg-gold)"/>
+        <path d="M132 110h18l-3 18h-12z" fill="url(#rg-gold)" stroke="#a66d0c" stroke-width="1.5"/>
+      </g>
+      <!-- rey 3: Baltasar -->
+      <g>
+        <path d="M166 146c2-40 8-62 24-62s22 22 24 62z" fill="url(#rg-r3)"/>
+        <circle cx="190" cy="73" r="12" fill="#6b4226"/>
+        <path d="M180 78c2 8 5 12 10 12s8-4 10-12c-4 3-16 3-20 0z" fill="#2b1a10"/>
+        <path d="M176 66c0-14 28-14 28 0z" fill="#f5f2ea"/>
+        <path d="M178 62c2-12 22-12 24 0" fill="none" stroke="url(#rg-gold)" stroke-width="5"/>
+        <circle cx="190" cy="52" r="3" fill="#3fa2e0"/>
+        <rect x="175" y="104" width="30" height="5" rx="2" fill="url(#rg-gold)"/>
+        <ellipse cx="208" cy="118" rx="9" ry="11" fill="url(#rg-gold)" stroke="#a66d0c" stroke-width="1.5"/>
+      </g>
+      <!-- regalos -->
+      <g><rect x="226" y="118" width="26" height="26" rx="3" fill="#e0413a"/><rect x="236" y="118" width="6" height="26" fill="#ffd659"/><rect x="254" y="126" width="20" height="18" rx="3" fill="#3fa266"/><rect x="261" y="126" width="5" height="18" fill="#ffd659"/></g>
+    </svg>
+    <div class="reyes-txt">
+      <p class="reyes-k">5 de enero · Noche de Reyes</p>
+      <h2>Especial Noche de Reyes</h2>
+      <p>Menú para grupos con cotillón y baile. Celébralo con nosotros.</p>
+    </div>
+    <div class="reyes-cta">
+      <p class="reyes-price"><b>35 €</b><span>por persona</span></p>
+      <a class="btn" href="#reservar" data-tipo="Noche de Reyes">Reservar plaza</a>
+    </div>
+  </div>
+</aside>
 <section class="hero band" id="inicio">
   <div class="hero-txt">
     <p class="kicker">Asador castellano en Madrid desde 1973</p>
@@ -140,7 +200,7 @@
           <label>Personas<input type="number" min="1" max="300" name="pax" id="f-pax" value="2"></label>
         </div>
         <label>Motivo
-          <select name="tipo" id="f-tipo"><option>Reserva de mesa</option><option>Grupo / empresa</option><option>Comunión, boda o bautizo</option><option>Asados para recoger</option><option>Otra consulta</option></select>
+          <select name="tipo" id="f-tipo"><option>Reserva de mesa</option><option>Noche de Reyes</option><option>Grupo / empresa</option><option>Comunión, boda o bautizo</option><option>Asados para recoger</option><option>Otra consulta</option></select>
         </label>
         <label>Mensaje<textarea name="mensaje" id="f-msg" rows="3" placeholder="Hora, menú que te interesa, alergias…"></textarea></label>
         <p class="err" id="f-err" role="alert"></p>
