@@ -43,7 +43,7 @@ window.SOTERO = {
         segundos: ['Cocido madrileño completo', 'Pluma ibérica a la parrilla con fritada de ajos y patatas fritas', 'Emperador a la plancha con ajo, aceite y rodaja de tomate', 'Chipirones guisados con verduras y patatas paja'] },
       { fecha: '2026-12-10',
         primeros: ['Ensalada de pasta con bonito, tomate, cebolla y maíz', 'Ensalada campera', 'Ensaladilla rusa', 'Paella mixta de pollo y marisco', 'Menestra de verduras salteadas con ajo y jamón', 'Lentejas guisadas con chorizo y tocino'],
-        segundos: ['Secreto ibérico a la parrilla con salsa de boletus y patatas paja', 'Pollo al ajillo con patatas fritas', 'Gallo a la andaluza con ensalada', 'Revuelto de setas con patatas paja'] },
+        segundos: ['Secreto ibérico a la parrilla con salsa de boletus y patatas paja', 'Pollo al ajillo con patatas fritas', 'Gallo a la andaluza con ensalada', 'Huevos rotos'] },
       { fecha: '2026-12-11',
         primeros: ['Ensalada mediterránea', 'Langostinos cocidos con mahonesa', 'Tomate en rodajas con bonito, cebolla y aliño casero', 'Judías pintas con chorizo y tocino', 'Guisantes salteados con ajo y jamón', 'Rollitos de primavera con salsa agridulce'],
         segundos: ['Bistec de ternera a la plancha con patatas fritas', 'Cinta de lomo a la plancha con puré de patata', 'Calamares a la andaluza con rodaja de tomate', 'Dorada a la bilbaína con cachelos'] },
