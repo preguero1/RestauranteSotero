@@ -8,7 +8,7 @@ const ORIGEN = 'https://restaurantesotero.com/wp-content/uploads/';
 
 window.SOTERO = {
   // Banner de la portada: desaparece solo después de esta fecha
-  avisoReyes: { hasta: '2027-01-05' },
+  avisoReyes: { hasta: '2027-01-06' },
 
   contacto: {
     telefono: '913 15 97 44',
