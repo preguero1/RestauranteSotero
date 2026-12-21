@@ -124,6 +124,41 @@ document.addEventListener('click', e => {
   if (a.dataset.menu) $('#f-msg').value = 'Me interesa el ' + a.dataset.menu + '.';
 });
 
+// Base de datos (Google Sheets vía Apps Script). Si no hay URL en data.js, no se guarda nada.
+const API = D.servidor && D.servidor.url;
+const guardar = (datos, keepalive) => API
+  ? fetch(API, { method: 'POST', body: JSON.stringify(datos), keepalive: !!keepalive }).then(r => r.json())
+  : Promise.reject(new Error('sin servidor'));
+const okEmail = s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+const okTel = s => digits(s).length >= 9;
+
+// Suscripción al menú semanal
+const subs = $('#subs');
+const canal = () => $('input[name=canal]:checked', subs).value;
+$$('input[name=canal]', subs).forEach(r => r.addEventListener('change', () => {
+  $('#s-email-l').hidden = canal() !== 'email'; $('#s-wa-l').hidden = canal() !== 'whatsapp';
+}));
+subs.addEventListener('submit', e => {
+  e.preventDefault();
+  const err = $('#s-err'), c = canal(), email = $('#s-email').value.trim(), wa = $('#s-wa').value.trim();
+  if (c === 'email' && !okEmail(email)) { err.textContent = 'Escribe un correo válido.'; $('#s-email').focus(); return; }
+  if (c === 'whatsapp' && !okTel(wa)) { err.textContent = 'Escribe tu número de móvil.'; $('#s-wa').focus(); return; }
+  if (!$('#s-ok').checked) { err.textContent = 'Marca la casilla para poder enviarte el menú.'; return; }
+  err.textContent = '';
+  const nombre = $('#s-nombre').value.trim();
+  if (!API) { // sin base de datos: pide el alta por WhatsApp
+    const url = waLink('Hola' + (nombre ? ', soy ' + nombre : '') + '. Quiero recibir el menú del día cada lunes' + (c === 'email' ? ' en ' + email : ' por WhatsApp') + '.');
+    const w = window.open(url, '_blank'); if (!w) location.href = url; return;
+  }
+  const btn = $('button[type=submit]', subs); btn.disabled = true; btn.textContent = 'Enviando…';
+  guardar({ tipo: 'suscripcion', nombre, canal: c, email: c === 'email' ? email : '', whatsapp: c === 'whatsapp' ? wa : '', web: subs.web.value })
+    .then(r => {
+      if (!r.ok) throw new Error(r.error);
+      $('.subs-f', subs).innerHTML = '<p class="ok">¡Hecho! Recibirás el menú cada lunes' + (c === 'email' ? ' en ' + esc(email) : ' por WhatsApp') + '.</p>';
+    })
+    .catch(() => { err.textContent = 'No se ha podido guardar. Inténtalo de nuevo o escríbenos por WhatsApp.'; btn.disabled = false; btn.textContent = 'Apuntarme'; });
+});
+
 // Formulario: prepara WhatsApp o correo
 let via = 'wa';
 $$('#form [data-via]').forEach(b => b.addEventListener('click', () => via = b.dataset.via));
@@ -131,11 +166,21 @@ $('#form').addEventListener('submit', e => {
   e.preventDefault();
   const nombre = $('#f-nombre').value.trim();
   if (!nombre) { $('#f-err').textContent = 'Escribe tu nombre para poder responderte.'; $('#f-nombre').focus(); return; }
+  if (($('#f-menu').checked || $('#f-pub').checked) && !okTel($('#f-tel').value) && !okEmail($('#f-email').value.trim())) {
+    $('#f-err').textContent = 'Para enviarte el menú u ofertas, déjanos tu teléfono o tu correo.'; $('#f-tel').focus(); return;
+  }
   $('#f-err').textContent = '';
   const fecha = $('#f-fecha').value ? new Date($('#f-fecha').value + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }) : 'sin fecha';
   const txt = `Hola, soy ${nombre}. ${$('#f-tipo').value} para ${$('#f-pax').value} personas, ${fecha}.\n${$('#f-msg').value.trim()}`;
   const url = via === 'wa' ? waLink(txt) : 'mailto:' + C.email + '?subject=' + encodeURIComponent($('#f-tipo').value + ' - ' + nombre) + '&body=' + encodeURIComponent(txt);
-  const w = window.open(url, '_blank'); if (!w) location.href = url;
+  const w = window.open(url, '_blank');
+  // Guarda la reserva en la base de datos (si está configurada) sin hacer esperar al cliente
+  if (API) guardar({
+    tipo: 'reserva', via, nombre, telefono: $('#f-tel').value.trim(), email: $('#f-email').value.trim(),
+    fecha: $('#f-fecha').value, personas: $('#f-pax').value, motivo: $('#f-tipo').value, mensaje: $('#f-msg').value.trim(),
+    menu: $('#f-menu').checked, publicidad: $('#f-pub').checked, web: $('#f-web').value,
+  }, true).catch(() => {});
+  if (!w) location.href = url;
 });
 
 // Menú móvil y sección activa
