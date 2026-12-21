@@ -39,6 +39,27 @@ Para probar cómo queda el correo, ejecuta **probarMenu**: te llega solo a ti.
 - **Campaña:** crea una pestaña llamada `Campaña`, escribe el asunto en **B1** y el texto en **B2**, y ejecuta **enviarCampana**. Se envía a los suscriptores por correo y a quien aceptó publicidad al reservar.
 - La pestaña *Envios* guarda un registro de cada envío.
 
+## Panel de administración
+
+La web tiene un panel privado en **https://preguero1.github.io/RestauranteSotero/admin.html** (también hay un enlace discreto «Administración» al pie de la web). Desde ahí puedes:
+
+- Ver un **resumen**: próximas reservas, suscriptores, contactos para campañas y correos que quedan hoy.
+- Ver y buscar las **reservas** y los **clientes**, y descargarlos para Excel.
+- **Dar de baja o reactivar** a un cliente, o añadir uno a mano.
+- **Enviar el menú** de la semana: una prueba a ti o a todos los suscriptores.
+- Enviar una **campaña** por correo (con prueba previa).
+
+**Usuario y contraseña** (una sola vez): en Apps Script, **Configuración del proyecto (⚙️) → Propiedades del script → Añadir propiedad**:
+
+| Propiedad | Valor |
+|---|---|
+| `ADMIN_USUARIO` | el usuario que quieras, por ejemplo `pedro` |
+| `ADMIN_CLAVE` | una contraseña larga que no uses en otro sitio |
+
+Para cambiar la contraseña, cambia ahí el valor. Los datos nunca están en la web: el panel se los pide a tu hoja de Google, que comprueba la contraseña. Tras 5 intentos fallidos, el acceso se bloquea 15 minutos, y la sesión se cierra sola a las 6 horas.
+
+**Al actualizar el código** (`servidor/Codigo.gs`): pégalo entero en Apps Script, guarda y haz **Implementar → Gestionar implementaciones → ✏️ Editar → Versión: Nueva versión → Implementar**. Así la URL no cambia.
+
 ## WhatsApp
 
 Enviar mensajes automáticos por WhatsApp a clientes solo se puede hacer con la **API oficial de WhatsApp Business (Meta)**: hay que dar de alta el negocio en Meta, tener un número dedicado, que Meta apruebe la plantilla del mensaje, y cada mensaje de marketing tiene un coste por envío.

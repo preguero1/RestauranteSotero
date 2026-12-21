@@ -12,6 +12,9 @@
    4. Implementar → Nueva implementación → Aplicación web
       (Ejecutar como: yo · Quién tiene acceso: cualquier usuario).
    5. Copia la URL que termina en /exec en js/data.js → servidor.url
+   6. Panel de administración (admin.html): en Configuración del
+      proyecto → Propiedades del script, añade ADMIN_USUARIO y
+      ADMIN_CLAVE con el usuario y la contraseña que quieras.
    ========================================================= */
 
 const CONFIG = {
@@ -66,6 +69,9 @@ function doPost(e) {
   let d = {};
   try { d = JSON.parse((e.postData && e.postData.contents) || '{}'); } catch (err) { return json({ ok: false, error: 'formato' }); }
   if (d.web) return json({ ok: true }); // campo trampa: lo rellenan los robots
+  if (d.tipo === 'admin') {
+    try { return json(admin(d)); } catch (err) { return json({ ok: false, error: 'interno', detalle: err.message }); }
+  }
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -142,8 +148,8 @@ function enviarMenu_(forzar) {
   if (!deEstaSemana && !forzar) {
     MailApp.sendEmail(avisos(), 'Menú semanal NO enviado: la web aún tiene el de la semana ' + m.semana,
       'Hoy no se ha enviado el menú porque la web todavía muestra el de la semana ' + m.semana + '.\n\n' +
-      'Cuando subas el menú nuevo, abre la hoja → Extensiones → Apps Script y ejecuta la función enviarMenuAhora.');
-    return;
+      'Cuando subas el menú nuevo, entra en el panel de administración de la web y pulsa «Enviar a todos».');
+    return null;
   }
   const h = hoja('Suscriptores'), filas = h.getDataRange().getValues();
   const urlBaja = ScriptApp.getService().getUrl();
@@ -176,6 +182,7 @@ function enviarMenu_(forzar) {
     if (enviado) h.getRange(i + 1, 9).setValue(ahora);
   }
   resumen(m, res);
+  return res;
 }
 
 function leerMenu() {
@@ -256,16 +263,26 @@ function enviarCampana() {
   if (!c) { const n = ss.insertSheet('Campaña'); n.getRange('A1:B2').setValues([['Asunto', ''], ['Texto', '']]); throw new Error('Rellena la hoja «Campaña» (B1 asunto, B2 texto) y vuelve a ejecutar.'); }
   const asunto = String(c.getRange('B1').getValue()).trim(), cuerpo = String(c.getRange('B2').getValue()).trim();
   if (!asunto || !cuerpo) throw new Error('Falta el asunto (B1) o el texto (B2) en la hoja «Campaña».');
+  campana_(asunto, cuerpo);
+}
+
+function campana_(asunto, cuerpo, soloPrueba) {
+  const pie = s => cuerpo + '\n\n' + CONFIG.NOMBRE + ' · 913 15 97 44 · ' + CONFIG.WEB + s;
+  if (soloPrueba) {
+    MailApp.sendEmail({ to: avisos(), subject: '[Prueba] ' + asunto, body: pie('\n\nDarte de baja: (aquí irá el enlace de baja de cada cliente)'), name: CONFIG.NOMBRE });
+    return { enviados: 1, total: 1 };
+  }
   const destinos = contactosConPermiso();
   const urlBase = ScriptApp.getService().getUrl();
   let n = 0;
   destinos.forEach((codigo, email) => {
     if (MailApp.getRemainingDailyQuota() < 2) return;
     const baja = codigo && urlBase ? '\n\nDarte de baja: ' + urlBase + '?accion=baja&c=' + encodeURIComponent(codigo) : '\n\nSi no quieres recibir más correos, responde con la palabra BAJA.';
-    MailApp.sendEmail({ to: email, subject: asunto, body: cuerpo + '\n\n' + CONFIG.NOMBRE + ' · 913 15 97 44 · ' + CONFIG.WEB + baja, name: CONFIG.NOMBRE, replyTo: 'info@restaurantesotero.com' });
+    MailApp.sendEmail({ to: email, subject: asunto, body: pie(baja), name: CONFIG.NOMBRE, replyTo: 'info@restaurantesotero.com' });
     log('campaña', 'email', email, 'ok'); n++;
   });
-  MailApp.sendEmail(avisos(), 'Campaña enviada: ' + asunto, 'Enviada a ' + n + ' de ' + destinos.size + ' contactos.' + (n < destinos.size ? ' Se agotó el cupo diario de correos; vuelve a ejecutarla mañana con otra copia.' : ''));
+  MailApp.sendEmail(avisos(), 'Campaña enviada: ' + asunto, 'Enviada a ' + n + ' de ' + destinos.size + ' contactos.' + (n < destinos.size ? ' Se agotó el cupo diario de correos; el resto, mañana.' : ''));
+  return { enviados: n, total: destinos.size };
 }
 
 function contactosConPermiso() {
@@ -280,6 +297,73 @@ function contactosConPermiso() {
     if (email && f[9] === 'Sí' && !m.has(email) && !bajas.has(email)) m.set(email, '');
   });
   return m;
+}
+
+/* ---------- Panel de administración (admin.html) ----------
+   Usuario y contraseña en Propiedades del script: ADMIN_USUARIO y ADMIN_CLAVE.
+   Tras 5 intentos fallidos, el acceso se bloquea 15 minutos. La sesión dura 6 horas. */
+
+function admin(d) {
+  const cache = CacheService.getScriptCache();
+  if (d.accion === 'login') {
+    const fallos = +(cache.get('adm_fallos') || 0);
+    if (fallos >= 5) return { ok: false, error: 'bloqueado' };
+    const props = PropertiesService.getScriptProperties();
+    const u = props.getProperty('ADMIN_USUARIO'), c = props.getProperty('ADMIN_CLAVE');
+    if (!u || !c) return { ok: false, error: 'sin_clave' };
+    if (String(d.usuario || '').trim().toLowerCase() !== u.trim().toLowerCase() || String(d.clave || '') !== c) {
+      cache.put('adm_fallos', String(fallos + 1), 900);
+      Utilities.sleep(1500);
+      return { ok: false, error: 'credenciales' };
+    }
+    cache.remove('adm_fallos');
+    const token = Utilities.getUuid() + Utilities.getUuid();
+    cache.put('adm_' + token, '1', 21600);
+    return { ok: true, token: token };
+  }
+  if (!d.token || !cache.get('adm_' + d.token)) return { ok: false, error: 'sesion' };
+
+  switch (d.accion) {
+    case 'salir':
+      cache.remove('adm_' + d.token); return { ok: true };
+    case 'datos': {
+      const ss = SpreadsheetApp.getActive();
+      const filas = n => ss.getSheetByName(n).getDataRange().getValues();
+      let menu = null;
+      try { const m = leerMenu(); menu = { semana: m.semana, dias: m.dias.length }; } catch (err) { menu = { error: err.message }; }
+      return {
+        ok: true, reservas: filas('Reservas'), suscriptores: filas('Suscriptores'),
+        envios: [filas('Envios')[0]].concat(filas('Envios').slice(1).slice(-100)),
+        menu: menu, cupo: MailApp.getRemainingDailyQuota(), avisos: avisos(),
+        whatsappApi: !!PropertiesService.getScriptProperties().getProperty('WA_TOKEN'),
+      };
+    }
+    case 'estado': {
+      const lock = LockService.getScriptLock(); lock.waitLock(20000);
+      try {
+        const h = hoja('Suscriptores'), f = h.getDataRange().getValues();
+        for (let i = 1; i < f.length; i++) if (f[i][6] === d.codigo) { h.getRange(i + 1, 6).setValue(d.estado === 'Activo' ? 'Activo' : 'Baja'); return { ok: true }; }
+        return { ok: false, error: 'no_encontrado' };
+      } finally { lock.releaseLock(); }
+    }
+    case 'alta': {
+      const lock = LockService.getScriptLock(); lock.waitLock(20000);
+      try { return guardarSuscriptor({ nombre: d.nombre, email: d.email, whatsapp: d.whatsapp, canal: d.canal, origen: 'panel' }); }
+      finally { lock.releaseLock(); }
+    }
+    case 'menuPrueba':
+      probarMenu(); return { ok: true, a: avisos() };
+    case 'enviarMenu': {
+      const r = enviarMenu_(true);
+      return { ok: true, email: r.email, wa: r.wa, errores: r.errores, waPendientes: r.waPendientes.length };
+    }
+    case 'campana': {
+      const asunto = txt(d.asunto, 150), texto = String(d.texto || '').trim().slice(0, 5000);
+      if (!asunto || !texto) return { ok: false, error: 'faltan_datos' };
+      return Object.assign({ ok: true }, campana_(asunto, texto, !!d.prueba));
+    }
+  }
+  return { ok: false, error: 'accion' };
 }
 
 /* ---------- Utilidades ---------- */
