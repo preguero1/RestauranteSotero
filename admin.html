@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Administración · Asador Sotero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="adm">
+
+<header class="adm-top">
+  <a href="./" class="adm-brand"><img src="img/logo-sotero.png" alt="Restaurante Sotero" width="150" height="50"></a>
+  <span class="adm-title">Administración</span>
+  <button class="btn small ghost light" id="salir" hidden>Salir</button>
+</header>
+
+<!-- Acceso -->
+<main id="login" class="adm-login">
+  <form class="adm-card form" id="login-form">
+    <h1>Entrar</h1>
+    <label>Usuario<input id="l-user" autocomplete="username" required></label>
+    <label>Contraseña<input id="l-pass" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="l-err" role="alert"></p>
+    <button class="btn" type="submit">Entrar</button>
+    <p class="muted small"><a href="./">Volver a la web</a></p>
+  </form>
+</main>
+
+<!-- Panel -->
+<main id="panel" class="adm-panel" hidden>
+  <div class="adm-tabs scroll" role="tablist">
+    <button role="tab" data-tab="resumen" aria-selected="true">Resumen</button>
+    <button role="tab" data-tab="reservas">Reservas</button>
+    <button role="tab" data-tab="clientes">Clientes</button>
+    <button role="tab" data-tab="menu">Enviar menú</button>
+    <button role="tab" data-tab="campana">Campaña</button>
+  </div>
+  <p class="adm-status" id="status" role="status"></p>
+
+  <section data-panel="resumen">
+    <div class="stats" id="stats"></div>
+    <h2>Próximas reservas</h2>
+    <div class="tbl-wrap" id="proximas"></div>
+  </section>
+
+  <section data-panel="reservas" hidden>
+    <div class="tools">
+      <input type="search" id="q-res" placeholder="Buscar por nombre, teléfono, correo…" aria-label="Buscar reservas">
+      <label class="check"><input type="checkbox" id="solo-prox"> <span>Solo próximas</span></label>
+      <button class="btn small ghost" data-csv="reservas">Descargar Excel (CSV)</button>
+    </div>
+    <div class="tbl-wrap" id="t-reservas"></div>
+  </section>
+
+  <section data-panel="clientes" hidden>
+    <div class="tools">
+      <input type="search" id="q-cli" placeholder="Buscar cliente…" aria-label="Buscar clientes">
+      <select id="f-estado" aria-label="Estado"><option value="">Todos</option><option>Activo</option><option>Baja</option></select>
+      <button class="btn small ghost" data-csv="clientes">Descargar Excel (CSV)</button>
+    </div>
+    <div class="tbl-wrap" id="t-clientes"></div>
+    <details class="adm-card add">
+      <summary>Añadir un cliente a mano</summary>
+      <form class="form" id="alta-form">
+        <p class="muted small">Solo con su permiso para enviarle el menú.</p>
+        <div class="row2">
+          <label>Nombre<input id="a-nombre"></label>
+          <label>Canal<select id="a-canal"><option value="email">Correo</option><option value="whatsapp">WhatsApp</option><option value="ambos">Los dos</option></select></label>
+          <label>Correo<input id="a-email" type="email"></label>
+          <label>WhatsApp<input id="a-wa" type="tel" placeholder="600 000 000"></label>
+        </div>
+        <p class="err" id="a-err" role="alert"></p>
+        <button class="btn" type="submit">Añadir</button>
+      </form>
+    </details>
+  </section>
+
+  <section data-panel="menu" hidden>
+    <div class="adm-card">
+      <h2>Menú de la semana</h2>
+      <p id="menu-info"></p>
+      <p class="muted small">El envío automático sale cada lunes a las 10:00. Si ese día la web aún tiene el menú anterior, no se envía y te llega un aviso: entonces sube el menú y pulsa «Enviar a todos».</p>
+      <div class="cta">
+        <button class="btn ghost" id="menu-prueba">Enviarme una prueba</button>
+        <button class="btn" id="menu-todos">Enviar a todos ahora</button>
+      </div>
+      <p class="adm-result" id="menu-res" role="status"></p>
+    </div>
+  </section>
+
+  <section data-panel="campana" hidden>
+    <form class="adm-card form" id="camp-form">
+      <h2>Campaña por correo</h2>
+      <p class="muted small" id="camp-info"></p>
+      <label>Asunto<input id="c-asunto" maxlength="150" placeholder="Menú especial de San Isidro"></label>
+      <label>Texto<textarea id="c-texto" rows="8" placeholder="Hola, …"></textarea></label>
+      <p class="muted small">Al final se añaden solos los datos del restaurante y el enlace para darse de baja.</p>
+      <p class="err" id="c-err" role="alert"></p>
+      <div class="cta">
+        <button class="btn ghost" type="submit" data-prueba="1">Enviarme una prueba</button>
+        <button class="btn" type="submit" data-prueba="">Enviar campaña</button>
+      </div>
+      <p class="adm-result" id="camp-res" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<!-- Confirmación -->
+<dialog id="confirm" class="adm-dialog">
+  <form method="dialog">
+    <p id="confirm-txt"></p>
+    <div class="cta"><button class="btn ghost" value="no">Cancelar</button><button class="btn" value="si">Sí, enviar</button></div>
+  </form>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

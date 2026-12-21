@@ -1,0 +1,50 @@
+/* Panel de administración (admin.html) */
+.adm{background:var(--bg2)}
+.adm [hidden]{display:none!important}
+.adm-top{display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px);background:var(--wine);color:#fff}
+.adm-brand img{height:44px;width:auto}
+.adm-title{font:22px var(--serif);flex:1}
+.adm-login{display:grid;place-items:center;min-height:calc(100vh - 64px);padding:24px}
+.adm-login .adm-card{width:min(400px,100%)}
+.adm-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);margin-bottom:18px}
+.adm-card h1,.adm-card h2{font-size:30px;color:var(--wine)}
+:root[data-theme=dark] .adm-card h1,:root[data-theme=dark] .adm-card h2{color:var(--ember)}
+.adm-panel{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 60px}
+.adm-panel h2{font-size:28px;margin-top:28px}
+.adm-tabs{display:flex;gap:8px;margin-bottom:12px;padding-bottom:4px}
+.adm-tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px var(--sans);cursor:pointer}
+.adm-tabs button[aria-selected=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+.adm-status{min-height:1.4em;margin:0 0 10px;color:var(--muted);font-size:15px}
+.adm-status.bad{color:#c0392b}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.stat b{display:block;font:40px/1.1 var(--serif);color:var(--wine)}
+:root[data-theme=dark] .stat b{color:var(--ember)}
+.stat span{font-size:14px;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.tools input[type=search]{flex:1 1 260px;width:auto}
+.tools select{width:auto}
+.tools .check{font-size:15px}
+.tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{background:var(--bg2);font-size:13px;color:var(--muted);white-space:nowrap;position:sticky;top:0}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.nw{white-space:nowrap}
+.tbl td.msg{min-width:220px;max-width:380px}
+.tbl .pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:13px;font-weight:600;background:#dff3e5;color:#1e6b36}
+.tbl .pill.off{background:#f6dada;color:#8a2020}
+.tbl button{font:600 13px var(--sans);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.tbl a{font-weight:600}
+.empty{padding:24px;color:var(--muted);margin:0}
+.add{margin-top:18px}
+.add summary{cursor:pointer;font-weight:600}
+.add form{margin-top:14px;max-width:none}
+.adm-result{margin:14px 0 0;font-weight:600;white-space:pre-line}
+.adm-result.ok{color:#1e7a3c}.adm-result.bad{color:#c0392b}
+.adm-dialog{border:0;border-radius:20px;padding:24px;max-width:420px;background:var(--card);color:var(--ink)}
+.adm-dialog::backdrop{background:#0008}
+.adm-dialog p{font-size:18px}
+button:disabled{opacity:.6;cursor:wait}
+.adm-card h1:first-child,.adm-card h2:first-child{margin-top:0}
+@media (max-width:600px){.adm-title{font-size:18px}.adm-brand img{height:36px}}
