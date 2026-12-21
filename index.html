@@ -104,6 +104,27 @@
   <div class="md-days scroll" role="tablist" id="md-days"></div>
   <div class="md-panel" id="md-panel" role="tabpanel"></div>
   <p class="cta"><a class="btn" href="#reservar">Reservar mesa</a><a class="btn ghost" data-tel>Llamar</a></p>
+  <form class="subs" id="subs" novalidate>
+    <div class="subs-txt">
+      <h3>Recibe el menú cada lunes</h3>
+      <p>Te mandamos los platos de toda la semana por correo o por WhatsApp. Te das de baja cuando quieras.</p>
+    </div>
+    <div class="subs-f">
+      <div class="seg" role="radiogroup" aria-label="Cómo quieres recibirlo">
+        <label><input type="radio" name="canal" value="email" checked> Correo</label>
+        <label><input type="radio" name="canal" value="whatsapp"> WhatsApp</label>
+      </div>
+      <div class="row2">
+        <label>Nombre<input name="nombre" id="s-nombre" autocomplete="name"></label>
+        <label id="s-email-l">Correo<input type="email" name="email" id="s-email" autocomplete="email" inputmode="email"></label>
+        <label id="s-wa-l" hidden>WhatsApp<input type="tel" name="whatsapp" id="s-wa" autocomplete="tel" inputmode="tel" placeholder="600 000 000"></label>
+      </div>
+      <label class="hp" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" id="s-ok"> <span>Acepto recibir el menú semanal y la <a href="#privacidad">política de privacidad</a>.</span></label>
+      <p class="err" id="s-err" role="alert"></p>
+      <button class="btn" type="submit">Apuntarme</button>
+    </div>
+  </form>
 </section>
 
 <section class="band" id="carta">
@@ -174,9 +195,16 @@
           <select name="tipo" id="f-tipo"><option>Reserva de mesa</option><option>Menú de Navidad</option><option>Grupo / empresa</option><option>Comunión, boda o bautizo</option><option>Asados para recoger</option><option>Otra consulta</option></select>
         </label>
         <label>Mensaje<textarea name="mensaje" id="f-msg" rows="3" placeholder="Hora, menú que te interesa, alergias…"></textarea></label>
+        <div class="row2">
+          <label>Teléfono<input type="tel" name="telefono" id="f-tel" autocomplete="tel" inputmode="tel"></label>
+          <label><span>Correo <span class="muted">(opcional)</span></span><input type="email" name="email" id="f-email" autocomplete="email" inputmode="email"></label>
+        </div>
+        <label class="hp" aria-hidden="true">Web<input name="web" id="f-web" tabindex="-1" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" id="f-menu"> Quiero recibir el menú del día cada lunes</label>
+        <label class="check"><input type="checkbox" id="f-pub"> Acepto recibir ofertas y novedades del Asador Sotero</label>
         <p class="err" id="f-err" role="alert"></p>
         <div class="cta"><button class="btn" type="submit" data-via="wa">Enviar por WhatsApp</button><button class="btn ghost" type="submit" data-via="mail">Enviar por correo</button></div>
-        <p class="muted small">Se abre tu WhatsApp o tu correo con el mensaje preparado. La reserva queda confirmada cuando te respondemos.</p>
+        <p class="muted small">Se abre tu WhatsApp o tu correo con el mensaje preparado. La reserva queda confirmada cuando te respondemos. Tratamos tus datos según nuestra <a href="#privacidad">política de privacidad</a>.</p>
       </form>
     </div>
     <div class="info">
@@ -195,6 +223,11 @@
 <footer class="foot band">
   <div><b>Asador Sotero</b> · <span data-t="direccion"></span></div>
   <div><a data-fb target="_blank" rel="noopener">Facebook</a> · <a href="#top">Volver arriba</a></div>
+  <details class="priv" id="privacidad"><summary>Política de privacidad</summary>
+    <p>Responsable: Restaurante Asador Sotero, C/ Manuel Marchamalo 10-12, 28029 Madrid (<a data-mail><span data-t="email"></span></a>).</p>
+    <p>Usamos los datos del formulario de reservas para gestionar tu reserva. Si marcas las casillas correspondientes, también para enviarte el menú semanal u ofertas del restaurante; puedes retirar ese permiso cuando quieras con el enlace de baja de cada envío o escribiéndonos.</p>
+    <p>Los datos se guardan en Google (Google Workspace) y no se ceden a terceros. Si eliges WhatsApp, el envío pasa por WhatsApp (Meta). Puedes pedir acceso, rectificación o supresión de tus datos escribiendo al correo de arriba, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+  </details>
   <small>© <span id="year"></span> Restaurante Asador Sotero</small>
 </footer>
 

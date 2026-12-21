@@ -7,6 +7,7 @@ Web estática (HTML, CSS y JavaScript) lista para publicarse gratis con **GitHub
 - `css/styles.css`: el diseño.
 - `js/data.js`: **todos los datos editables** (teléfonos, horario, carta y precios, menús, asados, salones, menú del día).
 - `js/main.js`: el funcionamiento (pestañas de la carta, galería, formulario por WhatsApp o correo).
+- `servidor/`: base de datos de reservas y suscriptores en Google Sheets y envío automático del menú cada lunes. Instrucciones en `servidor/LEEME.md`.
 - `img/`: tus fotos optimizadas (opcional, ver abajo).
 
 ## Publicar en GitHub Pages

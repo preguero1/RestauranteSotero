@@ -7,6 +7,11 @@
 const ORIGEN = 'https://restaurantesotero.com/wp-content/uploads/';
 
 window.SOTERO = {
+  // Base de datos de reservas y suscriptores (Google Sheets). Pega aquí la URL
+  // de la aplicación web de Apps Script (termina en /exec). Ver servidor/LEEME.md.
+  // Si está vacía, la web funciona igual pero no guarda nada.
+  servidor: { url: '' },
+
   // Banner de la portada: desaparece solo después de esta fecha
   avisoReyes: { hasta: '2027-01-06' },
 
