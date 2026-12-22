@@ -313,3 +313,4 @@ textarea{resize:vertical}
 }
 .menuchips a{background:var(--soft);border-color:var(--line);color:var(--accent);font-weight:600}
 .nav-book.small{min-height:42px;padding:0 20px}
+@media (max-width:640px){.promo .wrap{grid-template-columns:64px minmax(0,1fr);gap:4px 12px;padding-block:8px}.promo .wrap>div:not(.promo-cta)>p:not(.k){display:none}.promo h2{font-size:22px}.promo-cta{gap:12px}.promo-price{display:flex;align-items:baseline;gap:6px}.promo-price b{font-size:30px}.promo .btn{min-height:44px;padding:0 18px}}
