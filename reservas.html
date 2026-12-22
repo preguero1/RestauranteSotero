@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reservas · Asador Sotero</title>
+<meta name="claude:search" content="Web de un asador castellano en Madrid con cordero lechal al horno de leña, con una página por sección: menú del día, carta, menús especiales, asados para recoger, grupos, celebraciones, salones, reservas con calendario y contacto. Cabecera granate con logo, barra de menú clara y fotos del restaurante.">
+<meta name="description" content="Reserva mesa en el Asador Sotero: elige día, personas y hora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="reservas">
+<main>
+<section class="pagehead" style="background-image:url(img/salon-carta.jpg)">
+  <div class="wrap"><p class="crumbs"><a href="index.html">Inicio</a> · Reservas</p><h1>Reservas</h1><p>Elige el día, cuántos sois y la hora. Te confirmamos enseguida.</p></div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <form id="form" class="book" novalidate>
+      <div>
+        <p class="step"><i>1</i> Día</p>
+        <div class="cal" id="cal"></div>
+        <input type="hidden" id="f-fecha" name="fecha">
+      </div>
+      <div class="form">
+        <div class="row2">
+          <label><span class="step"><i>2</i> Personas</span><select id="f-pax" name="pax"></select></label>
+          <label><span class="step"><i>3</i> Hora</span><select id="f-hora" name="hora"></select></label>
+        </div>
+        <p class="step"><i>4</i> Tus datos</p>
+        <label>Nombre<input name="nombre" id="f-nombre" required autocomplete="name"></label>
+        <div class="row2">
+          <label>Teléfono<input type="tel" name="telefono" id="f-tel" autocomplete="tel" inputmode="tel"></label>
+          <label><span>Correo <span class="muted">(opcional)</span></span><input type="email" name="email" id="f-email" autocomplete="email" inputmode="email"></label>
+        </div>
+        <label>Motivo
+          <select name="tipo" id="f-tipo"><option>Reserva de mesa</option><option>Menú de Navidad</option><option>Grupo / empresa</option><option>Comunión, boda o bautizo</option><option>Asados para recoger</option><option>Otra consulta</option></select>
+        </label>
+        <label>Mensaje<textarea name="mensaje" id="f-msg" rows="3" placeholder="Menú que te interesa, alergias, trona…"></textarea></label>
+        <label class="hp" aria-hidden="true">Web<input name="web" id="f-web" tabindex="-1" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" id="f-menu"> Quiero recibir el menú del día cada lunes</label>
+        <label class="check"><input type="checkbox" id="f-pub"> Acepto recibir ofertas y novedades del Asador Sotero</label>
+        <p class="err" id="f-err" role="alert"></p>
+        <div class="cta"><button class="btn" type="submit" data-via="wa">Reservar por WhatsApp</button><button class="btn ghost" type="submit" data-via="mail">Reservar por correo</button></div>
+        <p class="muted small">Se abre tu WhatsApp o tu correo con la reserva preparada. Queda confirmada cuando te respondemos. Tratamos tus datos según nuestra <a href="contacto.html#privacidad">política de privacidad</a>.</p>
+      </div>
+    </form>
+    <div class="note"><b>Grupos grandes y fechas especiales</b><br>Para más de 20 personas, eventos o cualquier petición especial, llámanos al <a data-tel><b data-t="telefono"></b></a> o al <span data-t="telefono2"></span>, o escríbenos a <a data-mail><span data-t="email"></span></a>.</div>
+  </div>
+</section>
+</main>
+<script src="js/data.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

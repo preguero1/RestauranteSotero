@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menú del día · Asador Sotero</title>
+<meta name="claude:search" content="Web de un asador castellano en Madrid con cordero lechal al horno de leña, con una página por sección: menú del día, carta, menús especiales, asados para recoger, grupos, celebraciones, salones, reservas con calendario y contacto. Cabecera granate con logo, barra de menú clara y fotos del restaurante.">
+<meta name="description" content="Menú del día del Asador Sotero de lunes a viernes: primeros, segundos, postre casero y café.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="menu-dia">
+<main>
+<section class="pagehead" style="background-image:url(img/horno-lena.jpg)">
+  <div class="wrap"><p class="crumbs"><a href="index.html">Inicio</a> · Menú del día</p><h1>Menú del día</h1><p>De lunes a viernes, cocina casera de mercado.</p></div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="md-head">
+      <div><h2>Esta semana</h2><p>Elige un primero y un segundo, y termina con postre casero y café.</p></div>
+      <div class="md-price"><b id="md-precio"></b><span>por persona, IVA incluido</span><small id="md-incluye"></small></div>
+    </div>
+    <p class="md-week" id="md-semana"></p>
+    <div class="md-days scroll" role="tablist" id="md-days"></div>
+    <div class="md-panel" id="md-panel" role="tabpanel"></div>
+    <p class="cta"><a class="btn" href="reservas.html">Reservar mesa</a><a class="btn ghost" data-tel>Llamar</a></p>
+    <form class="subs" id="subs" novalidate>
+      <div class="subs-txt"><h3>Recibe el menú cada lunes</h3><p>Te mandamos los platos de toda la semana por correo o por WhatsApp. Te das de baja cuando quieras.</p></div>
+      <div class="subs-f">
+        <div class="seg" role="radiogroup" aria-label="Cómo quieres recibirlo">
+          <label><input type="radio" name="canal" value="email" checked> Correo</label>
+          <label><input type="radio" name="canal" value="whatsapp"> WhatsApp</label>
+        </div>
+        <div class="row2">
+          <label>Nombre<input name="nombre" id="s-nombre" autocomplete="name"></label>
+          <label id="s-email-l">Correo<input type="email" name="email" id="s-email" autocomplete="email" inputmode="email"></label>
+          <label id="s-wa-l" hidden>WhatsApp<input type="tel" name="whatsapp" id="s-wa" autocomplete="tel" inputmode="tel" placeholder="600 000 000"></label>
+        </div>
+        <label class="hp" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" id="s-ok"> <span>Acepto recibir el menú semanal y la <a href="contacto.html#privacidad">política de privacidad</a>.</span></label>
+        <p class="err" id="s-err" role="alert"></p>
+        <button class="btn ember" type="submit">Apuntarme</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+<script src="js/data.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

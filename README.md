@@ -3,12 +3,13 @@
 Web estática (HTML, CSS y JavaScript) lista para publicarse gratis con **GitHub Pages**.
 
 ## Estructura
-- `index.html`: la página (inicio, menú del día, carta, asados, menús especiales, grupos, comuniones, salones y contacto).
-- `css/styles.css`: el diseño.
-- `js/data.js`: **todos los datos editables** (teléfonos, horario, carta y precios, menús, asados, salones, menú del día).
-- `js/main.js`: el funcionamiento (pestañas de la carta, galería, formulario por WhatsApp o correo).
-- `servidor/`: base de datos de reservas y suscriptores en Google Sheets y envío automático del menú cada lunes. Instrucciones en `servidor/LEEME.md`.
-- `img/`: tus fotos optimizadas (opcional, ver abajo).
+- Una página por sección: `index.html` (inicio), `menu-del-dia.html`, `carta.html`, `menus-especiales.html`, `asados.html`, `grupos.html`, `celebraciones.html`, `salones.html`, `reservas.html` y `contacto.html`.
+- `js/layout.js`: cabecera, barra de menú y pie comunes a todas las páginas (para añadir o quitar una opción del menú, edita la lista `NAV`).
+- `css/site.css`: el diseño de la web. (`css/styles.css` y `css/admin.css` solo los usa el panel `admin.html`).
+- `js/data.js`: **todos los datos editables** (teléfonos, horario, horas de reserva, carta y precios, menús, asados, salones, menú del día).
+- `js/main.js`: el funcionamiento (menú del día, carta, calendario de reservas, suscripción).
+- Los enlaces antiguos (`index.html#reservar`, `#menu-dia`, etc.) llevan solos a la página nueva.
+- `img/`: fotos.
 
 ## Publicar en GitHub Pages
 1. Crea un repositorio en GitHub (por ejemplo `asador-sotero`).

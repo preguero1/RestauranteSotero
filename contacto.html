@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto · Asador Sotero</title>
+<meta name="claude:search" content="Web de un asador castellano en Madrid con cordero lechal al horno de leña, con una página por sección: menú del día, carta, menús especiales, asados para recoger, grupos, celebraciones, salones, reservas con calendario y contacto. Cabecera granate con logo, barra de menú clara y fotos del restaurante.">
+<meta name="description" content="Dirección, teléfonos, horario y cómo llegar al Asador Sotero en Madrid.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="contacto">
+<main>
+<section class="pagehead" style="background-image:url(img/salon-meson.jpg)">
+  <div class="wrap"><p class="crumbs"><a href="index.html">Inicio</a> · Contacto</p><h1>Contacto</h1><p>Estamos en el norte de Madrid, con parking en el Hotel Caballero Errante.</p></div>
+</section>
+<section class="sec">
+  <div class="wrap split" style="align-items:start">
+    <div class="info">
+      <h3>Asador Sotero</h3>
+      <p><span data-t="direccion"></span><br><span class="muted" data-t="referencia"></span><br><span class="muted" data-t="parking"></span></p>
+      <p>Teléfono <a data-tel><b data-t="telefono"></b></a><br>Grupos <span data-t="telefono2"></span><br>WhatsApp <a data-wa><b data-t="whatsapp"></b></a><br><a data-mail><span data-t="email"></span></a></p>
+      <h3>Horario</h3>
+      <table class="hours" id="hours"></table>
+      <p class="cta"><a class="btn" href="reservas.html">Reservar mesa</a></p>
+    </div>
+    <div class="map"><iframe title="Mapa del Asador Sotero" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Calle+Manuel+Marchamalo+12,+28029+Madrid&output=embed"></iframe>
+      <a class="btn ghost" data-map>Cómo llegar en Google Maps</a></div>
+  </div>
+</section>
+</main>
+<script src="js/data.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

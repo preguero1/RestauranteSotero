@@ -3,39 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Asador Sotero</title>
-<meta name="claude:search" content="Web de un asador castellano en Madrid con cordero lechal y cochinillo al horno de leña. Muestra menú del día, carta con precios, asados para recoger, menús de grupo y celebraciones, salones y un formulario de reserva por WhatsApp o correo. Diseño cálido en rojo vino con ilustración de horno de leña.">
-<meta name="description" content="Asador Sotero, desde 1973 en Madrid. Cordero lechal y cochinillo asados en horno de leña, menú del día, menús para grupos, comuniones y bodas, y asados para recoger.">
-<meta property="og:title" content="Asador Sotero · Madrid desde 1973">
-<meta property="og:description" content="Cordero lechal asado en horno de leña, cocina de mercado y salones para celebraciones.">
+<title>Asador Sotero · Madrid desde 1973</title>
+<meta name="claude:search" content="Web de un asador castellano en Madrid con cordero lechal al horno de leña, con una página por sección: menú del día, carta, menús especiales, asados para recoger, grupos, celebraciones, salones, reservas con calendario y contacto. Cabecera granate con logo, barra de menú clara y fotos del restaurante.">
+<meta name="description" content="Asador Sotero, desde 1973 en Madrid. Cordero lechal asado en horno de leña, menú del día, menús para grupos y celebraciones, y asados para recoger.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 </head>
-<body>
-
-<header class="top" id="top">
-  <a class="brand" href="#inicio" aria-label="Restaurante Sotero, inicio">
-    <img src="img/logo-sotero.png" alt="Restaurante Sotero" width="217" height="72">
-  </a>
-  <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span><span></span><span></span></button>
-  <nav id="nav">
-    <a href="#menu-dia">Menú del día</a>
-    <a href="#carta">Carta</a>
-    <a href="#asados">Asados para recoger</a>
-    <a href="#menus">Menús especiales</a>
-    <a href="#grupos">Grupos</a>
-    <a href="#celebraciones">Comuniones</a>
-    <a href="#salones">Salones</a>
-    <a href="#contacto">Contacto</a>
-    <a class="btn small" href="#reservar">Reservar</a>
-  </nav>
-</header>
-
+<body data-page="inicio">
 <main>
-<aside class="reyes navidad" id="reyes" aria-label="Menú especial de Navidad">
-  <div class="reyes-in">
+<section class="hero">
+  <div class="wrap"><div class="hero-txt">
+    <p class="kicker">Asador castellano en Madrid desde 1973</p>
+    <h1>Cordero lechal asado en horno de leña, como siempre.</h1>
+    <p class="lead">Cocina de mercado de estilo tradicional, cocido y cocina casera, menú diario de lunes a viernes y seis salones para tus celebraciones.</p>
+    <div class="cta"><a class="btn ember" href="reservas.html">Reservar mesa</a><a class="btn ghost light" href="carta.html">Ver la carta</a></div>
+    <ul class="facts"><li><b>50+</b> años de oficio</li><li><b>6</b> salones privados</li><li><b>Parking</b> en Hotel Caballero Errante</li></ul>
+  </div></div>
+</section>
+
+<aside class="promo" id="promo" aria-label="Menú especial de Navidad">
+  <div class="wrap">
     <svg class="reyes-pic" viewBox="0 0 270 150" role="img" aria-label="Árbol de Navidad con regalos y estrella">
       <defs>
         <radialGradient id="nv-star" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6cf"/><stop offset=".4" stop-color="#ffd659" stop-opacity=".9"/><stop offset="1" stop-color="#ffd659" stop-opacity="0"/></radialGradient>
@@ -54,186 +43,43 @@
       <g><rect x="180" y="122" width="24" height="22" rx="3" fill="#f5f2ea"/><rect x="189" y="122" width="6" height="22" fill="#e0413a"/></g>
       <g><rect x="206" y="128" width="20" height="16" rx="3" fill="url(#nv-gold)"/><rect x="214" y="128" width="4" height="16" fill="#1d6b3f"/></g>
     </svg>
-    <div class="reyes-txt">
-      <p class="reyes-k">Estas Navidades</p>
-      <h2>Menú especial de Navidad</h2>
-      <p>Celebra las fiestas en familia o con tu empresa con un menú especial. Reserva ya tu mesa.</p>
-    </div>
-    <div class="reyes-cta">
-      <p class="reyes-price"><b>40 €</b><span>por persona</span></p>
-      <a class="btn" href="#reservar" data-tipo="Menú de Navidad">Reservar mesa</a>
-    </div>
+    <div><p class="k">Estas Navidades</p><h2>Menú especial de Navidad</h2><p>Celebra las fiestas en familia o con tu empresa. Reserva ya tu mesa.</p></div>
+    <div class="promo-cta"><p class="promo-price"><b>40 €</b><span>por persona</span></p><a class="btn" href="reservas.html?motivo=Men%C3%BA%20de%20Navidad">Reservar mesa</a></div>
   </div>
 </aside>
-<section class="hero band" id="inicio">
-  <div class="hero-txt">
-    <p class="kicker">Asador castellano en Madrid desde 1973</p>
-    <h1>Cordero lechal asado en horno de leña, como siempre.</h1>
-    <p class="lead">Cocina de mercado de estilo tradicional, cocido y cocina casera, menú diario de lunes a viernes y seis salones para tus celebraciones.</p>
-    <div class="cta">
-      <a class="btn" href="#reservar">Reservar mesa</a>
-      <a class="btn ghost" href="#carta">Ver la carta</a>
-    </div>
-    <ul class="facts">
-      <li><b>50+</b> años de oficio</li>
-      <li><b>6</b> salones privados</li>
-      <li><b>Parking</b> en Hotel Caballero Errante</li>
-    </ul>
-  </div>
-  <figure class="hero-pic">
-    <div class="arch"><img data-photo="portada-cordero.jpg" alt="Cordero lechal asado en cazuela de barro dentro de un horno de leña" fetchpriority="high"></div>
-    <figcaption>Cordero lechal asado en cazuela de barro, recién salido del horno de leña</figcaption>
-  </figure>
-</section>
 
-<section class="strip">
-  <a data-tel><span>Reservas</span><b data-t="telefono"></b></a>
-  <a data-wa><span>WhatsApp</span><b data-t="whatsapp"></b></a>
-  <a data-map><span>Dónde estamos</span><b data-t="direccion"></b></a>
-</section>
+<div class="infobar">
+  <a data-tel data-icon="tel"><div><span>Reservas</span><b data-t="telefono"></b></div></a>
+  <a data-wa data-icon="wa"><div><span>WhatsApp</span><b data-t="whatsapp"></b></div></a>
+  <a data-map data-icon="map"><div><span>Dónde estamos</span><b data-t="direccion"></b></div></a>
+</div>
 
-<section class="band light" id="menu-dia">
-  <div class="md-head">
-    <div>
-      <h2>Menú del día</h2>
-      <p>De lunes a viernes, cocina casera de mercado. Elige un primero y un segundo, y termina con postre casero y café.</p>
-    </div>
-    <div class="md-price"><b id="md-precio"></b><span>por persona, IVA incluido</span><small id="md-incluye"></small></div>
-  </div>
-  <p class="md-week" id="md-semana"></p>
-  <div class="md-days scroll" role="tablist" id="md-days"></div>
-  <div class="md-panel" id="md-panel" role="tabpanel"></div>
-  <p class="cta"><a class="btn" href="#reservar">Reservar mesa</a><a class="btn ghost" data-tel>Llamar</a></p>
-  <form class="subs" id="subs" novalidate>
-    <div class="subs-txt">
-      <h3>Recibe el menú cada lunes</h3>
-      <p>Te mandamos los platos de toda la semana por correo o por WhatsApp. Te das de baja cuando quieras.</p>
-    </div>
-    <div class="subs-f">
-      <div class="seg" role="radiogroup" aria-label="Cómo quieres recibirlo">
-        <label><input type="radio" name="canal" value="email" checked> Correo</label>
-        <label><input type="radio" name="canal" value="whatsapp"> WhatsApp</label>
-      </div>
-      <div class="row2">
-        <label>Nombre<input name="nombre" id="s-nombre" autocomplete="name"></label>
-        <label id="s-email-l">Correo<input type="email" name="email" id="s-email" autocomplete="email" inputmode="email"></label>
-        <label id="s-wa-l" hidden>WhatsApp<input type="tel" name="whatsapp" id="s-wa" autocomplete="tel" inputmode="tel" placeholder="600 000 000"></label>
-      </div>
-      <label class="hp" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>
-      <label class="check"><input type="checkbox" id="s-ok"> <span>Acepto recibir el menú semanal y la <a href="#privacidad">política de privacidad</a>.</span></label>
-      <p class="err" id="s-err" role="alert"></p>
-      <button class="btn" type="submit">Apuntarme</button>
-    </div>
-  </form>
-</section>
-
-<section class="band" id="carta">
-  <div class="head"><h2>Nuestra carta</h2><p>Precios en euros, IVA incluido.</p></div>
-  <div class="tabs scroll" role="tablist" id="carta-tabs"></div>
-  <div id="carta-panel" class="carta-panel" role="tabpanel"></div>
-</section>
-
-<section class="band ember" id="asados">
-  <div class="head"><h2>Asados para recoger</h2><p>Para tus comidas familiares y fiestas navideñas. Encárgalo y pásate a recogerlo recién salido del horno.</p></div>
-  <div class="grid3" id="asados-list"></div>
-  <p class="cta"><a class="btn light" data-wa-msg="Hola, quiero encargar un asado para recoger:">Encargar por WhatsApp</a> <a class="btn ghost light" data-tel>Llamar</a></p>
-</section>
-
-<section class="band light" id="menus">
-  <div class="head"><h2>Menús especiales</h2><p>Pensados para comidas familiares y de empresa: una selección de los mejores productos y un segundo a elegir por persona. Para cualquier cambio o sugerencia, cuéntanoslo.</p></div>
-  <div class="menus" id="menus-list"></div>
-  <details class="segundos"><summary>Segundos a elegir en todos los menús</summary><ul id="segundos"></ul></details>
-</section>
-
-<section class="band" id="grupos">
-  <div class="split">
-    <div>
-      <h2>Grupos y empresas</h2>
-      <p>Llevamos décadas organizando comidas de grupo. Salones privados que montamos a tu medida, platos para compartir y el mejor cordero lechal, para que en tu evento no tengas que preocuparte de nada.</p>
-      <ul class="ticks">
-        <li>Varios salones privados que se adaptan a tu grupo</li>
-        <li>Menús ajustados a cada cliente, con alternativas de pescado</li>
-        <li>Opciones para vegetarianos, celíacos y otras necesidades</li>
-        <li>Una persona responsable de grupos te acompaña en todo</li>
-      </ul>
-      <a class="btn" href="#reservar" data-tipo="Grupo / empresa">Pedir presupuesto</a>
-    </div>
-    <div class="photo"><img data-photo="grupos.jpg|2018/01/DSC1050.jpg" alt="Salón Imperial montado para un grupo" loading="lazy"></div>
-  </div>
-</section>
-
-<section class="band wine" id="celebraciones">
-  <div class="split rev">
-    <div class="photo"><img data-photo="celebraciones.jpg|2018/01/Salon_5estrellas.jpg" alt="Salón 5 Estrellas preparado para una celebración" loading="lazy"></div>
-    <div>
-      <h2>Comuniones, bodas y bautizos</h2>
-      <p>Celebra tu día en nuestros salones privados con un menú de cocina tradicional. Te asesoramos sin compromiso y cuidamos cada detalle para un día tan especial.</p>
-      <p>Menús recomendados para celebraciones:</p>
-      <div class="chips" id="chips-com"></div>
-      <a class="btn light" href="#reservar" data-tipo="Comunión, boda o bautizo">Solicitar información</a>
+<section class="sec">
+  <div class="wrap">
+    <h2>Bienvenidos al Asador Sotero</h2>
+    <p class="muted">Todo lo que necesitas, cada cosa en su sitio.</p>
+    <div class="tiles">
+      <a class="tile" href="menu-del-dia.html"><img data-photo="|2018/01/Cocido_320.jpg" alt="Menú del día" loading="lazy"><div><h3>Menú del día</h3><p>De lunes a viernes, cocina casera</p><span class="go">Ver el menú →</span></div></a>
+      <a class="tile" href="carta.html"><img data-photo="portada-cordero.jpg" alt="Nuestra carta" loading="lazy"><div><h3>Nuestra carta</h3><p>Horno de leña, brasa, pescados y postres</p><span class="go">Ver la carta →</span></div></a>
+      <a class="tile" href="menus-especiales.html"><img data-photo="|2018/01/Jamon_iberico.jpg" alt="Menús especiales" loading="lazy"><div><h3>Menús especiales</h3><p>Para familias y empresas, desde 47 €</p><span class="go">Ver menús →</span></div></a>
+      <a class="tile" href="asados.html"><img data-photo="horno-lena.jpg" alt="Asados para recoger" loading="lazy"><div><h3>Asados para recoger</h3><p>Cordero, cochinillo y cabrito</p><span class="go">Encargar →</span></div></a>
+      <a class="tile" href="celebraciones.html"><img data-photo="celebraciones.jpg" alt="Celebraciones" loading="lazy"><div><h3>Celebraciones</h3><p>Comuniones, bodas y bautizos</p><span class="go">Más información →</span></div></a>
+      <a class="tile" href="salones.html"><img data-photo="salon-imperial.jpg" alt="Nuestros salones" loading="lazy"><div><h3>Nuestros salones</h3><p>Seis ambientes privados</p><span class="go">Ver salones →</span></div></a>
     </div>
   </div>
 </section>
 
-<section class="band light" id="salones">
-  <div class="head"><h2>Nuestros salones</h2><p>Seis ambientes para comer a diario, reunir a la empresa o celebrar en familia.</p></div>
-  <div class="gallery scroll" id="salones-list"></div>
-  <div class="arrows"><button class="arrow" data-dir="-1" aria-label="Anterior">‹</button><button class="arrow" data-dir="1" aria-label="Siguiente">›</button></div>
-</section>
-
-<section class="band" id="contacto">
-  <div class="split">
-    <div id="reservar">
-      <h2>Información y reservas</h2>
-      <form id="form" class="form" novalidate>
-        <label>Nombre<input name="nombre" id="f-nombre" required autocomplete="name"></label>
-        <div class="row2">
-          <label>Fecha<input type="date" name="fecha" id="f-fecha"></label>
-          <label>Personas<input type="number" min="1" max="300" name="pax" id="f-pax" value="2"></label>
-        </div>
-        <label>Motivo
-          <select name="tipo" id="f-tipo"><option>Reserva de mesa</option><option>Menú de Navidad</option><option>Grupo / empresa</option><option>Comunión, boda o bautizo</option><option>Asados para recoger</option><option>Otra consulta</option></select>
-        </label>
-        <label>Mensaje<textarea name="mensaje" id="f-msg" rows="3" placeholder="Hora, menú que te interesa, alergias…"></textarea></label>
-        <div class="row2">
-          <label>Teléfono<input type="tel" name="telefono" id="f-tel" autocomplete="tel" inputmode="tel"></label>
-          <label><span>Correo <span class="muted">(opcional)</span></span><input type="email" name="email" id="f-email" autocomplete="email" inputmode="email"></label>
-        </div>
-        <label class="hp" aria-hidden="true">Web<input name="web" id="f-web" tabindex="-1" autocomplete="off"></label>
-        <label class="check"><input type="checkbox" id="f-menu"> Quiero recibir el menú del día cada lunes</label>
-        <label class="check"><input type="checkbox" id="f-pub"> Acepto recibir ofertas y novedades del Asador Sotero</label>
-        <p class="err" id="f-err" role="alert"></p>
-        <div class="cta"><button class="btn" type="submit" data-via="wa">Enviar por WhatsApp</button><button class="btn ghost" type="submit" data-via="mail">Enviar por correo</button></div>
-        <p class="muted small">Se abre tu WhatsApp o tu correo con el mensaje preparado. La reserva queda confirmada cuando te respondemos. Tratamos tus datos según nuestra <a href="#privacidad">política de privacidad</a>.</p>
-      </form>
-    </div>
-    <div class="info">
-      <h3>Asador Sotero</h3>
-      <p><span data-t="direccion"></span><br><span class="muted" data-t="referencia"></span><br><span class="muted" data-t="parking"></span></p>
-      <p>Teléfono <a data-tel><b data-t="telefono"></b></a><br>Grupos <span data-t="telefono2"></span><br>WhatsApp <a data-wa><b data-t="whatsapp"></b></a><br><a data-mail><span data-t="email"></span></a></p>
-      <h3>Horario</h3>
-      <table class="hours" id="hours"></table>
-      <div class="map"><a class="btn ghost" data-map target="_blank" rel="noopener">Cómo llegar en Google Maps</a>
-        <iframe title="Mapa del Asador Sotero" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Calle+Manuel+Marchamalo+12,+28029+Madrid&output=embed"></iframe></div>
-    </div>
+<section class="sec alt">
+  <div class="wrap">
+    <div class="md-head"><div><h2>Menú del día</h2><p class="muted" id="md-hoy-t"></p></div>
+      <div class="md-price"><b id="md-hoy-p"></b><span>por persona, IVA incluido</span></div></div>
+    <div class="md-panel" id="md-hoy" style="margin-top:18px"></div>
+    <p class="cta"><a class="btn" href="menu-del-dia.html">Ver la semana completa</a><a class="btn ghost" href="reservas.html">Reservar mesa</a></p>
   </div>
 </section>
 </main>
-
-<footer class="foot band">
-  <div><b>Asador Sotero</b> · <span data-t="direccion"></span></div>
-  <div><a data-fb target="_blank" rel="noopener">Facebook</a> · <a href="#top">Volver arriba</a> · <a href="admin.html" rel="nofollow">Administración</a></div>
-  <details class="priv" id="privacidad"><summary>Política de privacidad</summary>
-    <p>Responsable: Restaurante Asador Sotero, C/ Manuel Marchamalo 10-12, 28029 Madrid (<a data-mail><span data-t="email"></span></a>).</p>
-    <p>Usamos los datos del formulario de reservas para gestionar tu reserva. Si marcas las casillas correspondientes, también para enviarte el menú semanal u ofertas del restaurante; puedes retirar ese permiso cuando quieras con el enlace de baja de cada envío o escribiéndonos.</p>
-    <p>Los datos se guardan en Google (Google Workspace) y no se ceden a terceros. Si eliges WhatsApp, el envío pasa por WhatsApp (Meta). Puedes pedir acceso, rectificación o supresión de tus datos escribiendo al correo de arriba, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
-  </details>
-  <small>© <span id="year"></span> Restaurante Asador Sotero</small>
-</footer>
-
-<a class="fab" data-wa aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg></a>
-
 <script src="js/data.js"></script>
+<script src="js/layout.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
