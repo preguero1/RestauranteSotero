@@ -80,11 +80,13 @@ p{margin:0 0 1em;max-width:66ch}
 .burger i{display:grid;gap:5px}.burger i b{display:block;width:22px;height:2px;background:currentColor;border-radius:2px}
 
 /* cabecera de cada página */
-.pagehead{position:relative;color:#fff;background:var(--wine2) center/cover no-repeat;min-height:clamp(200px,26vw,300px);display:flex;align-items:flex-end}
-.pagehead::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#1d0708e6 0%,#1d070899 45%,#1d070840 100%)}
-.pagehead .wrap{position:relative;width:100%;padding-block:36px}
-.pagehead p{margin:0;font-size:18px;opacity:.92}
-.crumbs{font-size:14px;opacity:.8;margin-bottom:8px}.crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.pagehead{position:relative;color:#fff;background:var(--wine2) center 55%/cover no-repeat;display:flex;align-items:center}
+.pagehead::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1d0708f0 0%,#1d0708c0 50%,#1d070870 100%)}
+.pagehead .wrap{position:relative;width:100%;padding-block:18px}
+.pagehead h1{font-size:clamp(26px,3vw,34px);margin:2px 0 4px}
+.pagehead .crumbs{margin:0;font-size:13px}
+.pagehead p{margin:0;font-size:16px;opacity:.88}
+.crumbs{opacity:.75}.crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
 
 /* portada */
 .hero{position:relative;color:#fff;background:#1d0708 url(../img/portada-cordero.jpg) 70% 50%/cover no-repeat;min-height:min(78vh,640px);display:flex;align-items:center}
@@ -314,3 +316,4 @@ textarea{resize:vertical}
 .menuchips a{background:var(--soft);border-color:var(--line);color:var(--accent);font-weight:600}
 .nav-book.small{min-height:42px;padding:0 20px}
 @media (max-width:640px){.promo .wrap{grid-template-columns:64px minmax(0,1fr);gap:4px 12px;padding-block:8px}.promo .wrap>div:not(.promo-cta)>p:not(.k){display:none}.promo h2{font-size:22px}.promo-cta{gap:12px}.promo-price{display:flex;align-items:baseline;gap:6px}.promo-price b{font-size:30px}.promo .btn{min-height:44px;padding:0 18px}}
+@media (max-width:640px){.pagehead .wrap>p:not(.crumbs){display:none}.pagehead .wrap{padding-block:14px}}

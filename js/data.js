@@ -12,9 +12,6 @@ window.SOTERO = {
   // Si está vacía, la web funciona igual pero no guarda nada.
   servidor: { url: 'https://script.google.com/macros/s/AKfycbw_DLLCwddQAkSOSENNWpqnURFNLxAepe4vUMTJB5_RxdeRGqCaeBpsuVrfsuUXo4cSKg/exec' },
 
-  // Banner de la portada: desaparece solo después de esta fecha
-  avisoReyes: { hasta: '2027-01-06' },
-
   // Horas que se pueden elegir al reservar (revísalas con el horario real)
   reservas: { horas: ['13:00', '13:30', '14:00', '14:30', '15:00', '15:30'] },
 

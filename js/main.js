@@ -21,9 +21,6 @@ function loadPhoto(img, srcs) {
   img.addEventListener('error', next); next();
 }
 
-// Banner de temporada: se oculta solo al pasar la fecha de data.js
-if (D.avisoReyes && new Date() > new Date(D.avisoReyes.hasta + 'T23:59')) { const r = $('#promo'); if (r) r.remove(); }
-
 // Datos de contacto
 $$('[data-t]').forEach(e => e.textContent = C[e.dataset.t] || '');
 $$('[data-tel]').forEach(a => a.href = 'tel:+34' + digits(C.telefono));
